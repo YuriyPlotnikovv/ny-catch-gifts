@@ -1,0 +1,44 @@
+@use "../global/variables" as *;
+
+.footer__wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 24px;
+  width: 100%;
+  padding: 6px max(20px, env(safe-area-inset-right)) 6px max(20px, env(safe-area-inset-left));
+
+  font-size: 13px;
+  color: $colorTextMuted;
+
+  @media (max-width: $tablet-max-width) {
+    padding: 6px max(14px, env(safe-area-inset-right)) 6px max(14px, env(safe-area-inset-left));
+  }
+}
+
+.footer__copyright {
+  white-space: nowrap;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+
+.footer__link {
+  text-decoration: underline;
+  text-decoration-color: $colorBorderStrong;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  color: $colorSnow;
+
+  transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
+
+  &:hover,
+  &:active {
+    text-decoration-color: $colorGold;
+    color: $colorGold;
+  }
+}

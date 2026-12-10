@@ -1,0 +1,101 @@
+@use "../global/variables" as *;
+
+.leaderboard {
+  width: 100%;
+}
+
+.leaderboard__title {
+  margin-bottom: 12px;
+}
+
+.leaderboard__cell {
+  overflow: hidden;
+  padding: 9px 8px;
+
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  @media (max-height: $mobile-max-height) {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  &--rank {
+    width: 44px;
+
+    font-weight: 700;
+    text-align: center;
+    color: $colorTextMuted;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--score {
+    width: 84px;
+
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.leaderboard__head {
+  color: $colorTextFaint;
+
+  .leaderboard__cell {
+    padding: 6px 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    border-bottom: 1px solid $colorPanelBorder;
+  }
+}
+
+.leaderboard__row {
+  border-top: 1px solid $colorLineSoft;
+
+  &:first-child {
+    border-top: 0;
+  }
+
+  &--you {
+    background-color: $colorGoldSoft;
+  }
+}
+
+.leaderboard__body {
+  tr:nth-child(1) .leaderboard__cell--rank {
+    color: $colorGold;
+  }
+
+  tr:nth-child(2) .leaderboard__cell--rank {
+    color: $colorSilver;
+  }
+
+  tr:nth-child(3) .leaderboard__cell--rank {
+    color: $colorBronze;
+  }
+}
+
+.leaderboard__table {
+  width: 100%;
+
+  table-layout: fixed;
+
+  font-size: 14px;
+}
+
+.leaderboard__empty {
+  padding: 16px 12px;
+
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: $colorTextMuted;
+
+  border: 1px dashed $colorBorderControl;
+  border-radius: 12px;
+}

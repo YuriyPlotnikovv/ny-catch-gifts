@@ -1,0 +1,152 @@
+@use "../global/variables" as *;
+
+.hints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $gap-control;
+
+  @media (max-width: $mobile-max-width) {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+
+      background-color: $colorFillSoft;
+      border: 1px solid $colorLineSoft;
+      border-radius: 14px;
+  }
+}
+
+.hint {
+  display: flex;
+  align-items: flex-start;
+  gap: $gap-control;
+  padding: 12px 14px;
+
+  background-color: $colorFillSoft;
+  border: 1px solid $colorLineSoft;
+  border-radius: 14px;
+
+  @media (max-width: $mobile-max-width) {
+    align-items: center;
+
+    padding: 10px 14px;
+
+    background-color: transparent;
+    border-top: 1px solid $colorLineSoft;
+    border-radius: 0;
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  &--danger {
+    grid-column: 1 / -1;
+
+    background-color: $colorRedSoft;
+    border-color: $colorRedLine;
+
+    @media (max-width: $mobile-max-width) {
+      background-color: $colorRedSoft;
+    }
+  }
+
+  &--danger .hint__badge {
+    background-color: $colorRed;
+  }
+
+  &--danger .hint__icon {
+    fill: $colorSnow;
+  }
+
+  &--danger .hint__text {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+
+  &--keyboard {
+    @media (pointer: coarse) {
+      display: none;
+    }
+  }
+}
+
+.hint__badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+
+  background-color: $colorGoldSoft;
+  border-radius: 50%;
+}
+
+.hint__icon {
+  width: 16px;
+  height: 16px;
+
+  fill: $colorGold;
+}
+
+.hint__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  @media (max-width: $mobile-max-width) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+  }
+}
+
+.hint__value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $colorSnow;
+  font-variant-numeric: tabular-nums;
+
+  &--key {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 3px;
+    padding: 1px 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    background-color: $colorFillSoftTwo;
+    border: 1px solid $colorBorderControl;
+    border-bottom-width: 2px;
+    border-radius: 6px;
+
+    @media (max-width: $mobile-max-width) {
+      margin-top: 0;
+    }
+  }
+
+  &--danger {
+    color: $colorRedLight;
+  }
+}
+
+.hint__name {
+  font-size: 13px;
+  line-height: 1.4;
+  color: $colorTextMuted;
+}
+
+.hint__note {
+  font-size: 12px;
+  line-height: 1.4;
+  color: $colorTextFaint;
+}

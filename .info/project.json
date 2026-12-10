@@ -1,0 +1,59 @@
+{
+    "date": "12.2026",
+    "complexity": "1",
+    "category": "personal",
+    "deploy": "",
+    "title": {
+        "ru": "Поймай подарки",
+        "en": "Catch the Gifts"
+    },
+    "textFirst": {
+        "ru": "Личный проект для развлечения",
+        "en": "Personal project for fun"
+    },
+    "textSecond": {
+        "ru": "Новогодняя браузерная игра: по экрану падают подарки, которые нужно ловить кликами. Леденцы добавляют жизни, мешок с подарками увеличивает счёт, а раз в минуту скорость падения резко растёт. Рекорды сохраняются в общую таблицу.",
+        "en": "A New Year browser game: gifts fall across the screen and must be caught by clicking. Candies add lives, a bag of gifts increases the score, and once a minute the falling speed spikes. High scores are saved to a shared leaderboard."
+    },
+    "functionality": {
+        "ru": [
+            "Игра на Canvas 2D: падающие подарки разного размера и скорости, с вращением или без",
+            "5 жизней, леденцы (+1 жизнь, максимум 8), мешок с подарками (+5…10 к счёту)",
+            "Ускорение раз в минуту на 10 секунд и плавный рост сложности",
+            "Вступительная анимация с санями Деда Мороза",
+            "Фоновая музыка с кнопкой выключения",
+            "Пауза (кнопка или Esc), авто-пауза при уходе со вкладки",
+            "Таблица рекордов на SQLite с серверной проверкой результата",
+            "Два языка (русский и английский): язык подбирается по настройкам браузера, выбор переключателя запоминается",
+            "Адаптивность под десктоп и мобильные устройства"
+        ],
+        "en": [
+            "Canvas 2D game: falling gifts of different sizes and speeds, with or without rotation",
+            "5 lives, candies (+1 life, up to 8), a bag of gifts (+5…10 points)",
+            "Speed boost once a minute for 10 seconds and a gradual difficulty increase",
+            "Intro animation with Santa's sleigh",
+            "Background music with a mute button",
+            "Pause (button or Esc), auto-pause when leaving the tab",
+            "SQLite leaderboard with server-side score verification",
+            "Two languages (Russian and English): detected from the browser settings, the switcher choice is remembered",
+            "Adaptability to desktop and mobile devices"
+        ]
+    },
+    "technologies": [
+        "html",
+        "scss",
+        "javascript",
+        "vue",
+        "php",
+        "sqlite",
+        "gulp"
+    ],
+    "pages": {
+        "ru": [
+            "Главная (игра)"
+        ],
+        "en": [
+            "Main (game)"
+        ]
+    }
+}

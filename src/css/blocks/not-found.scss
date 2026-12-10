@@ -1,0 +1,47 @@
+@use "../global/variables" as *;
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: auto;
+  padding: 40px 20px;
+
+  text-align: center;
+
+  animation: panelIn 0.5s ease-out;
+}
+
+.not-found__label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $colorGold;
+}
+
+.not-found__title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: $colorSnow;
+
+  @media (max-width: $mobile-max-width) {
+    font-size: 26px;
+  }
+}
+
+.not-found__text {
+  max-width: 480px;
+
+  font-size: 15px;
+  line-height: 1.55;
+  color: $colorTextMuted;
+}
+
+.not-found__link {
+  margin-top: 16px;
+}

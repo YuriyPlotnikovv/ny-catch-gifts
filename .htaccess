@@ -1,0 +1,70 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # Веб-манифест PWA -> site.webmanifest.php
+    RewriteRule ^site\.webmanifest$ site.webmanifest.php [L]
+
+    # /index.php -> /
+    RewriteCond %{THE_REQUEST} \s/index\.php[\s?/] [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+
+    # Двойные слэши -> одинарные. Apache сам схлопывает их в %{REQUEST_URI},
+    # поэтому ищем в исходной строке запроса, а редиректим на схлопнутый путь
+    RewriteCond %{THE_REQUEST} \s(//|/[^\s?]*//)
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # www -> без www
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+    # Трейлинг-слэш для URL без расширения (/about -> /about/)
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} !\.[a-z0-9]+$ [NC]
+    RewriteRule ^(.+)$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
+    # Роутер
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Служебные папки закрыты от веба
+RedirectMatch 403 ^/(core|include|lang|data|src|vendor|node_modules|bin|\.git|\.github|\.info|\.idea|\.vscode|\.claude)(/|$)
+
+<FilesMatch "^(\.env.*|composer\.(json|lock)|package(-lock)?\.json|gulpfile\.mjs|Dockerfile|\.dockerignore|\.editorconfig|\.gitattributes|errors\.log|TASK\.md|server\.php)$">
+    Require all denied
+</FilesMatch>
+
+# Service worker всегда проверяется на сервере
+<IfModule mod_headers.c>
+    <FilesMatch "^sw\.js$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType audio/mpeg "access plus 1 month"
+    ExpiresByType application/json "access plus 0 seconds"
+    ExpiresByType application/manifest+json "access plus 0 seconds"
+    # Страницы на одном адресе для двух языков (cookie, Accept-Language) — браузер обязан спрашивать сервер
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml application/xml application/xhtml+xml text/css application/javascript application/x-javascript application/json image/svg+xml font/woff font/woff2
+</IfModule>

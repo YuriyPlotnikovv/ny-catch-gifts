@@ -1,0 +1,23 @@
+@use "../global/variables" as *;
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $colorTextMuted;
+
+  &::after {
+    flex: 1;
+    height: 1px;
+
+    background-color: $colorFillSoftThree;
+
+    content: "";
+  }
+}

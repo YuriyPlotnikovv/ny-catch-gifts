@@ -1,0 +1,93 @@
+@use "sass:color";
+@use "sass:math";
+
+/* fonts */
+$font-main: "Montserrat", "Helvetica", "Arial", sans-serif;
+
+/* media-widths */
+$desktop-max-width: 1920px;
+$desktop-mid-width: 1440px;
+$desktop-min-width: 1025px;
+$tablet-max-width: 1024px;
+$tablet-min-width: 768px;
+$mobile-max-width: 767px;
+$mobile-mid-width: 480px;
+$mobile-min-width: 320px;
+
+/* media-heights */
+$mobile-max-height: 700px;
+$mobile-mid-height: 480px;
+
+/* colors */
+$colorBlack: #000000;
+$colorBlackTwo: #111111;
+$colorBlackThree: #333333;
+$colorGray: #757575;
+$colorGraySeven: #f5f5f5;
+$colorWhite: #ffffff;
+
+$colorNight: #0b1d3a;
+$colorNightTwo: #13294f;
+$colorSnow: #eef4fb;
+$colorRed: #d42426;
+$colorRedHover: #e4373a;
+$colorRedDeep: #ab1b1d;
+$colorRedDark: #a31416;
+$colorGreen: #2e7d32;
+$colorGreenLight: #8ee38a;
+$colorGold: #f6c945;
+$colorSilver: #c9d6e8;
+$colorBronze: #d8a35f;
+$colorRedLight: #ff8a80;
+$colorAmber: #ffaa46;
+$colorGoldPale: #ffe8b4;
+$colorSpark: #fff7ea;
+
+$colorBarBg: rgba(6, 17, 36, 0.55);
+$colorPanelBg: rgba(13, 32, 63, 0.88);
+$colorHudBg: rgba(11, 29, 58, 0.78);
+$colorGameVeil: rgba(5, 14, 30, 0.32);
+$colorOverlayBg: rgba(5, 14, 30, 0.42);
+$colorTextMuted: rgba(238, 244, 251, 0.72);
+$colorTextFaint: rgba(238, 244, 251, 0.5);
+$colorFillSoft: rgba(255, 255, 255, 0.06);
+$colorFillSoftTwo: rgba(255, 255, 255, 0.1);
+$colorFillSoftThree: rgba(255, 255, 255, 0.16);
+$colorLineSoft: rgba(255, 255, 255, 0.08);
+$colorPanelBorder: rgba(255, 255, 255, 0.12);
+$colorBorderControl: rgba(255, 255, 255, 0.18);
+$colorBorderStrong: rgba(255, 255, 255, 0.32);
+$colorGoldSoft: rgba(246, 201, 69, 0.14);
+$colorGreenSoft: rgba(142, 227, 138, 0.12);
+$colorGreenLine: rgba(142, 227, 138, 0.4);
+$colorRedSoft: rgba(255, 138, 128, 0.12);
+$colorRedLine: rgba(255, 138, 128, 0.4);
+
+/* shadows */
+$boxShadowPanel: 0 20px 60px rgba(0, 0, 0, 0.45);
+$boxShadowCard: 0 2px 8px rgba(0, 0, 0, 0.25);
+$boxShadowButton: 0 6px 16px rgba(0, 0, 0, 0.25);
+$textShadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+
+/* gradients */
+$backgroundGradient: linear-gradient(180deg, #0b1d3a 0%, #173a6b 55%, #2a5d9e 100%);
+$backgroundStars: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0 1px, transparent 1.6px),
+radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 1px, transparent 1.6px);
+$gradientRibbon: repeating-linear-gradient(135deg, $colorRed 0 10px, $colorSnow 10px 20px);
+
+/* layout */
+$header-height: 56px;
+$footer-height: 44px;
+$panel-max-width: 820px;
+$panel-side-width: 296px;
+
+/* Отступы меню */
+$gap-control: 12px;
+$gap-block: 20px;
+
+/* Курсор-варежка */
+$cursor: url("/public/img/cursor.svg") 3 1, url("/public/img/cursor.png") 3 1, pointer;
+/* Компоненты RGB для CSS-переменных */
+@function rgb-parts($color) {
+  @return "#{math.round(color.channel($color, "red"))}, #{math.round(color.channel($color, "green"))}, #{math.round(color.channel($color, "blue"))}";
+}

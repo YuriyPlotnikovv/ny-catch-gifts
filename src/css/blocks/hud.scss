@@ -1,0 +1,138 @@
+@use "../global/variables" as *;
+
+.hud {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));
+
+  pointer-events: none;
+
+  animation: fadeIn 0.3s ease-out;
+}
+
+.hud__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hud__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 14px;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  background-color: $colorHudBg;
+  border: 1px solid $colorPanelBorder;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+
+  @media (max-width: $mobile-mid-width) {
+    min-height: 40px;
+    padding: 0 10px;
+
+    font-size: 15px;
+  }
+}
+
+.hud__stat--lives {
+  gap: 5px;
+}
+
+.hud__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+
+  transition: fill 0.2s ease-in-out;
+
+  fill: $colorGold;
+
+  @media (max-width: $mobile-mid-width) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.hud__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__heart {
+  width: 18px;
+  height: 18px;
+
+  transition: fill 0.3s ease-in-out, opacity 0.3s ease-in-out;
+
+  fill: $colorRedLight;
+
+  @media (max-width: $mobile-mid-width) {
+    width: 16px;
+    height: 16px;
+  }
+
+  &--lost {
+    opacity: 0.3;
+
+    animation: heartLost 0.4s ease-out;
+
+    fill: $colorSnow;
+  }
+
+  &--extra {
+    fill: $colorGold;
+  }
+}
+
+.hud__controls {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+
+  background-color: $colorHudBg;
+  border: 1px solid $colorPanelBorder;
+  border-radius: 14px;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+}
+
+.hud__button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+
+  border-radius: 10px;
+
+  transition: background-color 0.2s ease-in-out;
+
+  @media (max-width: $mobile-max-width) {
+    width: 44px;
+    height: 44px;
+  }
+
+  &:hover,
+  &:active {
+    background-color: $colorFillSoftTwo;
+  }
+}
+
+.hud__button .hud__icon {
+  width: 20px;
+  height: 20px;
+
+  fill: $colorSnow;
+}

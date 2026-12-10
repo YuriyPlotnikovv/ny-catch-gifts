@@ -1,0 +1,24 @@
+@use "./global/animations";
+@use "./global/fonts";
+@use "./global/settings";
+@use "./global/variables";
+
+@use "./blocks/banner";
+@use "./blocks/button";
+@use "./blocks/cursor-trail";
+@use "./blocks/eyebrow";
+@use "./blocks/footer";
+@use "./blocks/game";
+@use "./blocks/header";
+@use "./blocks/hints";
+@use "./blocks/hud";
+@use "./blocks/leaderboard";
+@use "./blocks/not-found";
+@use "./blocks/overlay";
+@use "./blocks/page";
+@use "./blocks/score-form";
+@use "./blocks/section-title";
+@use "./blocks/stat";
+
+@use "./pages/main-page";
+@use "./pages/not-found-page";

@@ -1,0 +1,58 @@
+@use "../global/variables" as *;
+
+.game {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+
+  overflow: hidden;
+
+  background-color: $colorGameVeil;
+
+  user-select: none;
+  touch-action: none;
+
+  &--burst {
+    .game__canvas {
+      filter: saturate(1.3) contrast(1.08);
+    }
+
+    &::after {
+      position: absolute;
+      inset: 0;
+
+      box-shadow: 0 0 120px rgba($colorGold, 0.35) inset;
+
+      pointer-events: none;
+      animation: burstPulse 1s ease-in-out infinite alternate;
+
+      content: "";
+    }
+  }
+}
+
+.game__canvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+.game__flash {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba($colorRed, 0.45) 100%);
+
+  pointer-events: none;
+
+  &--miss {
+    animation: missFlash 0.35s ease-out;
+  }
+}
+
+.game__music {
+  display: none;
+}

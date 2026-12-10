@@ -1,0 +1,67 @@
+@use "../global/variables" as *;
+
+.page__body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 100%;
+
+  font-size: 16px;
+  font-weight: 400;
+
+  &--main {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
+.page__header {
+  position: relative;
+  z-index: 100;
+
+  flex-shrink: 0;
+  height: $header-height;
+  padding-top: env(safe-area-inset-top);
+
+  background-color: $colorBarBg;
+  background-image: $gradientRibbon;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 3px;
+  backdrop-filter: blur(12px);
+
+  @media (max-height: $mobile-mid-height) {
+    height: 44px;
+  }
+}
+
+.page__main {
+  position: relative;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.page__footer {
+  position: relative;
+  z-index: 100;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: $footer-height;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  background-color: $colorBarBg;
+  background-image: $gradientRibbon;
+  background-repeat: no-repeat;
+  background-position: top;
+  background-size: 100% 3px;
+  backdrop-filter: blur(12px);
+
+  @media (max-height: $mobile-mid-height) {
+    min-height: 36px;
+  }
+}

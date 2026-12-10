@@ -1,0 +1,78 @@
+@use "../global/variables" as *;
+
+.score-form {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-control;
+}
+
+.score-form__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 $gap-control;
+}
+
+.score-form__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: $colorTextMuted;
+}
+
+.score-form__wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-control;
+}
+
+.score-form__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+
+  font-size: 16px;
+  color: $colorSnow;
+
+  background-color: $colorFillSoft;
+  border: 1px solid $colorBorderControl;
+  border-radius: 12px;
+
+  transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+
+  &::placeholder {
+    color: $colorTextFaint;
+  }
+
+  &:focus {
+    background-color: $colorFillSoftTwo;
+    border-color: $colorGold;
+
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+
+  &--invalid {
+    border-color: $colorRedLight;
+  }
+}
+
+.score-form__error {
+  font-size: 13px;
+  text-align: right;
+  color: $colorRedLight;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.score-form__button {
+  width: 100%;
+
+  white-space: normal;
+}

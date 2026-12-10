@@ -1,0 +1,14 @@
+.git
+.idea
+.vscode
+.claude
+.github
+.info
+node_modules
+public
+vendor
+data/*.sqlite
+data/*.sqlite-*
+data/*.lock
+.env
+errors.log

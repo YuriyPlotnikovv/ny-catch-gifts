@@ -1,0 +1,144 @@
+@use "../global/variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  box-sizing: border-box;
+
+  cursor: $cursor;
+
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+
+  --page-bg-image: url("/public/assets/img/bg.webp");
+}
+
+:root {
+  --cursor-glow-rgb: #{rgb-parts($colorAmber)};
+  --cursor-core-rgb: #{rgb-parts($colorGoldPale)};
+  --cursor-spark-rgb: #{rgb-parts($colorSpark)};
+}
+
+html,
+body {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  min-width: $mobile-min-width;
+  height: 100%;
+
+  font-family: $font-main;
+  font-size: 16px;
+  line-height: 1.4;
+  color: $colorSnow;
+
+  background-color: $colorNight;
+  background-image: var(--page-bg-image), $backgroundStars, $backgroundGradient;
+  background-repeat: no-repeat, repeat, repeat;
+  background-attachment: fixed;
+  background-position: center, 0 0, 120px 80px;
+  background-size: cover, 240px 200px, 360px 300px;
+
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-main;
+}
+
+li {
+  list-style-type: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+
+  background-color: inherit;
+  border: none;
+
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+a,
+button,
+input,
+label {
+  cursor: $cursor;
+}
+
+.sprite {
+  position: absolute;
+  overflow: hidden;
+
+  width: 0;
+  height: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid $colorGold;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+
+  white-space: nowrap;
+  border: 0;
+
+  clip-path: inset(100%);
+}

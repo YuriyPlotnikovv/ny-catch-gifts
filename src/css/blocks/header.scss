@@ -1,0 +1,78 @@
+@use "../global/variables" as *;
+
+.header__wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  height: 100%;
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-left: max(20px, env(safe-area-inset-left));
+
+  @media (max-width: $tablet-max-width) {
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-left: max(14px, env(safe-area-inset-left));
+  }
+}
+
+.header__logo-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-right: auto;
+
+  transition: opacity 0.3s ease-in-out;
+
+  &:hover,
+  &:active {
+    opacity: 0.75;
+  }
+}
+
+.header__logo-image {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.header__logo-text {
+  overflow: hidden;
+
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+
+  @media (max-width: $mobile-mid-width) {
+    display: none;
+  }
+}
+
+.header__lang-switcher {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 12px;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  border: 1px solid $colorBorderControl;
+  border-radius: 10px;
+
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+
+  &:hover,
+  &:active {
+    background-color: $colorFillSoftTwo;
+    border-color: $colorBorderStrong;
+  }
+}

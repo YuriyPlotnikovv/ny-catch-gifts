@@ -1,0 +1,16 @@
+@use "../global/variables" as *;
+
+.eyebrow {
+  margin-bottom: 6px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $colorGold;
+
+  &:empty {
+    display: none;
+  }
+}
