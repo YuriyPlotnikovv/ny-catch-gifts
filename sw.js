@@ -1,5 +1,5 @@
 // Service worker: игра устанавливается на домашний экран (PWA) и открывается без сети.
-const VERSION = '2026-12-10';
+const VERSION = '2026-12-10-2';
 const CACHE_PREFIX = 'ny-gifts-';
 const CACHE = CACHE_PREFIX + VERSION;
 

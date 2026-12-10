@@ -11,7 +11,7 @@ NYGame.CONFIG = {
     minSpawnInterval: 0.35,
     intervalDecay: 0.95,
     sizeFactor: 0.085,
-    minSize: 36,
+    minSize: 48,
     maxSize: 110,
     sizeJitter: [0.7, 1.3],
   },

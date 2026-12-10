@@ -12,8 +12,8 @@ class Env
      */
     public static function get(string $name, string $default = ''): string
     {
-        $value = $_ENV[$name] ?? $_SERVER[$name] ?? null;
+        $value = $_ENV[$name] ?? $_SERVER[$name] ?? getenv($name);
 
-        return ($value === null || $value === '') ? $default : (string)$value;
+        return ($value === false || $value === null || $value === '') ? $default : (string)$value;
     }
 }
